@@ -47,7 +47,7 @@ theorem disjoint_nbrs_in {V : Type*} {G : SimpleGraph V} [DecidableRel G.Adj]
   exact hTF u w z huw hw hu
 
 /-- Consequently, for every edge `uw` in a triangle-free graph, `d_X(u) + d_X(w) ≤ |X|`. -/
-theorem degIn_add_le_card {V : Type*} {G : SimpleGraph V} [DecidableRel G.Adj]
+theorem degIn_add_le_card {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
     (hTF : TriangleFree G) (X : Finset V) {u w : V} (huw : G.Adj u w) :
     degIn G X u + degIn G X w ≤ X.card := by
   unfold degIn

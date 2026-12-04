@@ -137,8 +137,8 @@ theorem rho_three_bin_cover {ρ : ℝ} (hlo : (1 / 5 : ℝ) ≤ ρ) (hhi : ρ �
   by_cases h1 : ρ ≤ 3 / 10
   · exact Or.inl ⟨hlo, h1⟩
   · by_cases h2 : ρ ≤ 8 / 25
-    · exact Or.inr (Or.inl ⟨le_of_not_ge h1, h2⟩)
-    · exact Or.inr (Or.inr ⟨le_of_not_ge h2, hhi⟩)
+    · exact Or.inr (Or.inl ⟨by linarith, h2⟩)
+    · exact Or.inr (Or.inr ⟨by linarith, hhi⟩)
 
 /-- **Two-Stage Master Assembly (Contradiction Closure):**
     Suppose a triangle-free graphon with `β ≥ 1/40` has `ρ ∈ [1/5, 3/8]` and max-cut
@@ -159,7 +159,7 @@ theorem two_stage_one_fortieth_assembly
     (hS2_b2 : (3 / 10 : ℝ) ≤ ρ → ρ ≤ 8 / 25 → (3 / 8 : ℝ) ≤ x → u ≤ 219 / 5000 → False)
     (hS2_b3 : (8 / 25 : ℝ) ≤ ρ → ρ ≤ 3 / 8 → (3 / 8 : ℝ) ≤ x → u ≤ 43 / 1000 → False) :
     False := by
-  have hx : (3 / 8 : ℝ) ≤ x := le_of_not_ge hC1
+  have hx : (3 / 8 : ℝ) ≤ x := by linarith
   rcases rho_three_bin_cover hρ_lo hρ_hi with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
   · exact hS2_b1 h1 h2 hx (hS1_b1 h1 h2)
   · exact hS2_b2 h1 h2 hx (hS1_b2 h1 h2)
