@@ -72,8 +72,12 @@ def main():
         "Stage 2 negative-control mutation audit",
         [os.path.join("verify", "verify_stage2_zero_float.py"), "--mutate"],
     )
+    run_step(
+        "Independent zero-float semantic graphon audit (C_5 Stage 1 & Stage 2)",
+        [os.path.join("verify", "verify_semantic_audit.py")],
+    )
     print_manifest()
-    print("ALL ZERO-FLOAT CERTIFICATES AND NEGATIVE CONTROLS PASSED.")
+    print("ALL ZERO-FLOAT CERTIFICATES, NEGATIVE CONTROLS, AND SEMANTIC AUDITS PASSED.")
 
 
 if __name__ == "__main__":

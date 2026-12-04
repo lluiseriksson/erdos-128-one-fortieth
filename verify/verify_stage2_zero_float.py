@@ -445,7 +445,7 @@ def lincomb_rows3(r1, c1, r2, c2, r3, c3):
 # ---------------------------------------------------------------------------
 # Build ALL exact Stage-2 constraint blocks in exact integer arithmetic!
 # ---------------------------------------------------------------------------
-def build_all_stage2_tables():
+def build_all_stage2_tables(T_F=Fraction(1, 40)):
     tf = gen_uncolored_tf(6)
     G6, G6_map = gen_2col_graphs(tf, 6)
     G5, G5_map = gen_2col_graphs(tf, 5)
@@ -559,8 +559,7 @@ def build_all_stage2_tables():
         A_mc.extend(r)
     require(len(A_mc) == 3168, f"Expected 3168 A_mc rows, got {len(A_mc)}")
 
-    # --- SH_all (F - T * G for T = 1/40) ---
-    T_F = Fraction(1, 40)
+    # --- SH_all (F - T * G for target T_F, default 1/40) ---
     sh_F, sh_G = [], []
     # SH-1
     rF, rG = build_unrooted_rows_int(G6, Gf, 2, lambda A, C, t: 1 if A[t[0]][t[1]] else 0, 2, lambda A, C, t: 4, 1, 4)
