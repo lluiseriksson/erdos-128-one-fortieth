@@ -1,0 +1,15 @@
+import Erdos128OneFortieth
+
+#print axioms Erdos128OneFortieth.hiSet_isIndep
+#print axioms Erdos128OneFortieth.self_bootstrap_alpha_cap
+#print axioms Erdos128OneFortieth.self_bootstrap_alpha_le_three_eighths
+#print axioms Erdos128OneFortieth.self_bootstrap_q_quadratic
+#print axioms Erdos128OneFortieth.sh_y1_algebraic
+#print axioms Erdos128OneFortieth.sh_y2_algebraic
+#print axioms Erdos128OneFortieth.sh_y3_algebraic
+#print axioms Erdos128OneFortieth.local_cut_prob_identity
+#print axioms Erdos128OneFortieth.rho_interval_isolation
+#print axioms Erdos128OneFortieth.rho_three_bin_cover
+#print axioms Erdos128OneFortieth.two_stage_one_fortieth_assembly
+#print axioms Erdos128OneFortieth.blowup_hasSparseHalfBound_iff
+#print axioms Erdos128OneFortieth.pipage_rounding_exists_half_subset

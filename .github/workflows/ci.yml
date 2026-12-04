@@ -1,0 +1,34 @@
+name: Verify Erdos 128 Unconditional 1/40 Proof
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  zero-float-certificates:
+    name: Zero-Float Certificate Verification & Negative Controls
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run full zero-float verifier and mutation audits
+        run: python -O verify/verify_all.py
+
+  lean4-formalization:
+    name: Lean 4.31.0 Formalization & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Fetch Mathlib cache and build
+        run: |
+          lake exe cache get
+          lake build
+          lake env lean CheckAxioms.lean

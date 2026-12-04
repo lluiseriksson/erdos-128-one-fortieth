@@ -1,0 +1,16 @@
+# Lean 4 build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporary / OS files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
