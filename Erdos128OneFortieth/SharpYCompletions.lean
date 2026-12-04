@@ -29,7 +29,8 @@ theorem sh_y1_algebraic {x sY eAB eBB T : ℝ}
   set bY := 1 - x - sY
   by_cases hb0 : bY = 0
   · have hs : 1 / 2 - sY = 0 := by linarith
-    simp [bY, hb0, hs]
+    rw [show 1 - x - sY = bY from rfl, hb0, hs]
+    norm_num
   · have hbpos : 0 < bY := by
       have hge : 0 ≤ bY := by linarith
       exact lt_of_le_of_ne hge (Ne.symm hb0)
@@ -45,7 +46,7 @@ theorem sh_y1_algebraic {x sY eAB eBB T : ℝ}
       mul_le_mul_of_nonneg_right hT (sq_nonneg bY)
     have heq : (p * eAB + p ^ 2 * eBB) * bY ^ 2 =
         bY * (1 / 2 - sY) * eAB + (1 / 2 - sY) ^ 2 * eBB := by
-      dsimp [p]; field_simp [hb0]; ring
+      dsimp [p]; field_simp [hb0]
     linarith
 
 /-- **SH-Y2 (`A = N(v)` completed inside `B_Y = Y \ N(v)`):**
@@ -58,7 +59,8 @@ theorem sh_y2_algebraic {s bY eAB eBB T : ℝ}
     0 ≤ bY * (1 / 2 - s) * eAB + (1 / 2 - s) ^ 2 * eBB - T * bY ^ 2 := by
   by_cases hb0 : bY = 0
   · have hs0 : 1 / 2 - s = 0 := by linarith
-    simp [hb0, hs0]
+    rw [hb0, hs0]
+    norm_num
   · have hbpos : 0 < bY := lt_of_le_of_ne (by linarith) (Ne.symm hb0)
     set p := (1 / 2 - s) / bY
     have hp0 : 0 ≤ p := div_nonneg (by linarith) hbpos.le
@@ -69,7 +71,7 @@ theorem sh_y2_algebraic {s bY eAB eBB T : ℝ}
       mul_le_mul_of_nonneg_right hT (sq_nonneg bY)
     have heq : (p * eAB + p ^ 2 * eBB) * bY ^ 2 =
         bY * (1 / 2 - s) * eAB + (1 / 2 - s) ^ 2 * eBB := by
-      dsimp [p]; field_simp [hb0]; ring
+      dsimp [p]; field_simp [hb0]
     linarith
 
 /-- **SH-Y3 (`X` completed inside `B_Y = Y \ N(v)`):**
@@ -82,7 +84,8 @@ theorem sh_y3_algebraic {x bY eX eXB eBB T : ℝ}
     0 ≤ bY ^ 2 * eX + bY * (1 / 2 - x) * eXB + (1 / 2 - x) ^ 2 * eBB - T * bY ^ 2 := by
   by_cases hb0 : bY = 0
   · have hx0 : 1 / 2 - x = 0 := by linarith
-    simp [hb0, hx0]
+    rw [hb0, hx0]
+    norm_num
   · have hbpos : 0 < bY := lt_of_le_of_ne (by linarith) (Ne.symm hb0)
     set p := (1 / 2 - x) / bY
     have hp0 : 0 ≤ p := div_nonneg (by linarith) hbpos.le
@@ -93,7 +96,7 @@ theorem sh_y3_algebraic {x bY eX eXB eBB T : ℝ}
       mul_le_mul_of_nonneg_right hT (sq_nonneg bY)
     have heq : (eX + p * eXB + p ^ 2 * eBB) * bY ^ 2 =
         bY ^ 2 * eX + bY * (1 / 2 - x) * eXB + (1 / 2 - x) ^ 2 * eBB := by
-      dsimp [p]; field_simp [hb0]; ring
+      dsimp [p]; field_simp [hb0]
     linarith
 
 /-- Sharpness check on `C₅`: SH-Y1 achieves the exact extremal density `1/50 = 0.02` (zero slack!). -/
