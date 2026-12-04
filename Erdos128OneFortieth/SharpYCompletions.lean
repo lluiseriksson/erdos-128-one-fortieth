@@ -29,7 +29,7 @@ theorem sh_y1_algebraic {x sY eAB eBB T : ℝ}
   set bY := 1 - x - sY
   by_cases hb0 : bY = 0
   · have hs : 1 / 2 - sY = 0 := by linarith
-    rw [show 1 - x - sY = bY from rfl, hb0, hs]
+    rw [hb0, hs]
     norm_num
   · have hbpos : 0 < bY := by
       have hge : 0 ≤ bY := by linarith
